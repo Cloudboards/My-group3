@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Form Submission: When a user submits a modal form, JavaScript grabs the new data,
+     adds it to the array with .push(), and updates the screen.-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<style>
+    .menu-container {
+
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+
+    }
+
+    .menu-card {
+
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .15);
+    transition: .3s;
+
+    }
+
+    .menu-card:hover {
+    transform: scale(.95);
+
+    }
+
+    .menu-card img {
+
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+
+    }
+
+    .menu-card h3 {
+
+    margin: 15px;
+    color:#5c3c00;
+    font-weight: 700;
+    text-align: center;
+
+    }
+
+    .menu-card p {
+
+    margin: 0 15px 20px;
+    font-weight: bold;
+    color: #555;
+
+    }
+
+    @media(max-width:768px) {
+
+    .menu-container {
+    grid-template-columns: 1fr;
+    }}
+
+   
+
+    body {
+    background-color: #fff5f5;
+    color: black;
+}
+
+.custom-navbar {
+    background: linear-gradient(135deg, #af1308, #85261f);
+}
+
+.custom-navbar .navbar-brand {
+    color: rgb(255, 195, 82) !important;
+    font-weight: 700;
+}
+
+.custom-navbar .nav-link {
+    color: #f8fafc !important;
+    transition: color 0.2s ease-in-out;
+}
+
+.custom-navbar .nav-link:hover, 
+.custom-navbar .nav-link.active {
+    color: red !important;
+}
+
+.custom-nordic-header {
+    background-color: blue !important; 
+    color: green !important;
+}
+
+.input-group {
+    width: 550px;
+    margin-left: 1rem;
+}
+#details {
+background-color: #0f172a;
+color: white;
+padding: 0.5rem 0.5rem ;
+text-align: center;
+margin-top: 4rem;
+}
+
+<!--aboutus-->
+#aboutUs {
+background-color: red;
+color: black;
+padding: 2rem 1rem ;
+text-align: center;
+margin-top: 1rem;
+}
+@media(max-width:768px){
+.about-box{
+flex-direction:column;
+}
+}
+.about-container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto 60px;
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+}
+.about-box{
+    background:#fff;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+    border-top:6px solid rgb(197,18,54);
+    transition:.3s;
+}
+.about-box:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 28px rgba(0,0,0,.18);
+}
+.about-box h2{
+    color:rgb(177,9,43);
+    font-size:32px;
+    font-family:Georgia,serif;
+    margin-bottom:18px;
+}
+.about-box h3{
+    color:rgb(197,18,54);
+    font-size:22px;
+    margin-top:22px;
+    margin-bottom:10px;
+}
+.about-box p{
+    font-size:17px;
+    line-height:1.9;
+    color:#444;
+    text-align:justify;
+}
+.about-container{
+    grid-template-columns:1fr;
+}
+.about-box{
+    padding:25px;
+}
+.about-box h2{
+    font-size:28px;
+}
+.about-box p {
+font-size: 16px;
+line-height: 1.7;
+text-align: justify;
+}
+.about-image {
+width: 90%;
+max-width: 1200px;
+margin: 25px auto 40px;
+}
+.about-image img {
+width: 100%;
+height: 400px;
+object-fit: cover;
+border-radius: 15px;
+box-shadow: 0 5px 15px rgba(0, 0, 0, .15);
+}
+
+<!--sectiontitle-->
+.section-title{
+width:90%;
+max-width:1200px;
+margin:50px auto 30px;
+padding:15px;
+text-align:center;
+font-family:Georgia,serif;
+font-size:34px;
+letter-spacing:4px;
+color:#fff;
+background:linear-gradient(135deg,
+rgb(177, 9, 43),
+rgb(220, 20, 60),
+rgb(150, 0, 35)
+);
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+body{
+font-family:Arial, sans-serif;
+background:#fff5f5;
+}
+.about-page{
+width:90%;
+max-width:1200px;
+margin:50px auto;
+}
+.section-title{
+    width:90%;
+    max-width:1200px;
+    margin:50px auto 40px;
+    padding:18px;
+    text-align:center;
+    font-family:Georgia,serif;
+    font-size:38px;
+    letter-spacing:4px;
+    color:#fff;
+    background:linear-gradient(
+        135deg,
+        #b1092b,
+        #dc143c,
+        #8b0000
+    );
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+};
+
+</style>
+<body>
+<!--navbar-->
+<nav class="navbar navbar-expand-md navbar-dark custom-navbar sticky-top mb-0">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-cart3"></i>CAMPUSCART  
+        </a>
+        <button class="navbar-toggler border-0" type="button" 
+                data-bs-toggle="collapse" 
+                data-bs-target="#mainDepartmentNavbar" 
+                aria-controls="mainDepartmentNavbar" 
+                aria-expanded="false" 
+                aria-label="Toggle-navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+         <div class="input-group">
+
+                <input type="text" class="form-control" placeholder="Search..." aria-label="Search">
+                <span class="input-group-text"><i class="bi bi-search" aria-label="Search"></i></span>
+        </div>
+        <div class="collapse navbar-collapse" id="mainDepartmentNavbar">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#details">Details</a></li>
+                <li class="nav-item"><a class="nav-link" href="#aboutUs">About Us</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<!--carousel-->
+<div>
+        <div class="card-body text-center">
+
+            <!--DYnamic image display node-->  
+          
+                <img id="carouselImage"
+                     src="ballpens.jpg"
+                     alt="carousel slide"
+                     class="img-fluid"
+                     style="height: auto; object-fit: cover; width: 100%">
+                     <!--the height must be auto to be reactive or adjustable when resizing the web-->
+           
+            <div class="d-flex gap-2">
+                <button onclick="navigate('prev')" class="btm btn-info w-100 fw-bold" ><span id="currentIndexDisplay"></span>«« Previous</button>
+                <button onclick="navigate('next')" class="btm btn-info w-100 fw-bold"><span id="totalImagesDisplay"></span> Next »»</button>
+            </div>
+            
+        </div>
+    </div>
+<section id="pencilCat" class="menu-container text-center">
+
+        <div id="pencil1" class="menu-card">
+            <img id="pencil1Img" src="./multiM/pencil/pencil1.jpg" alt="ube">
+            <h3 id="pencil1Name">Pencil1</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pencil1Price">12</span></p>
+            <button id="pencil1Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pencil2" class="menu-card">
+            <img id="pencil2Img" src="./multiM/pencil/pencil2.jpg" alt="ube">
+            <h3 id="pencil2Name">Pencil2</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pencil2Price">12</span></p>
+            <button id="pencil2Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pencil3" class="menu-card">
+            <img id="pencil3Img" src="./multiM/pencil/pencil3.jpg" alt="ube">
+            <h3 id="pencil3Name">Pencil3</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pencil3Price">12</span></p>
+            <button id="pencil3Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pencil4" class="menu-card">
+            <img id="pencil4Img" src="./multiM/pencil/pencil4.jpg" alt="ube">
+            <h3 id="pencil4Name">Pencil4</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pencil4Price">12</span></p>
+            <button id="pencil4Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pencil5" class="menu-card">
+            <img id="pencil5Img"src="./multiM/pencil/pencil5.jpg" alt="ube">
+            <h3 id="pencil5Name">Pencil5</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pencil5Price">12</span></p>
+            <button id="pencil5Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pencil6" class="menu-card">
+            <img id="pencil6Img" src="./multiM/pencil/pencil6.jpg" alt="pencil6">
+            <h3 id="pencil6Name">Pencil6</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pencil6Price">12</span></p>
+            <button id="pencil6Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+    </section>
+
+
+        <section id="penCat" class="menu-container text-center">
+
+        <div id="pen1" class="menu-card  p-2">
+            <img id="pen1Img" src="./multiM/pen/pen1.jpg" alt="pen1">
+            <h3 id="pen1Name">Pen 1</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pen1Price">15</span></p>
+            <button id="pen1Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pen2" class="menu-card  p-2">
+            <img id="pen2Img" src="./multiM/pen/pen2.jpg" alt="pen2">
+            <h3 id="pen2Name">Pen 2</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pen2Price">15</span></p>
+            <button id="pen2Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pen3" class="menu-card  p-2">
+            <img id="pen3Img" src="./multiM/pen/pen3.jpg" alt="pen3">
+            <h3 id="pen3Name">Pen 3</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pen3Price">15</span></p>
+            <button id="pen3Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pen4" class="menu-card  p-2">
+            <img id="pen4Img" src="./multiM/pen/pen4.jpg" alt="pen4">
+            <h3 id="pen4Name">Pen4</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pen4Price">15</span></p>
+            <button id="pen4Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pen5" class="menu-card  p-2">
+            <img id="pen5Img" src="./multiM/pen/pen5.jpg" alt="pen5">
+            <h3 id="pen5Name">Pen5</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pen5Price">15</span></p>
+            <button id="pen5Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pen6" class="menu-card  p-2">
+            <img id="pen6Img" src="./multiM/pen/pen6.jpg" alt="pen6">
+            <h3 id="pen6Name">Pen6</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pen6Price">15</span></p>
+            <button id="pen6Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pen7" class="menu-card  p-2">
+            <img id="pen7Img" src="./multiM/pen/pen7.jpg" alt="pen7">
+            <h3 id="pen7Name">Pen7</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+           <p>₱<span id="pen7Price">15</span></p>
+           <button id="pen7Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pen8" class="menu-card  p-2">
+            <img id="pen8Img" src="./multiM/pen/pen8.jpg" alt="pen8">
+            <h3 id="pen8Name">Pen 8</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pen8Price">15</span></p>
+            <button id="pen8Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pen9" class="menu-card  p-2">
+            <img id="pen9Img" src="./multiM/pen/pen9.jpg" alt="pen9">
+            <h3 id="pen9Name">Pen 9</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pen9Price">15</span></p>
+            <button id="pen9Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pen10" class="menu-card  p-2">
+            <img id="pen10Img" src="./multiM/pen/pen10.jpg" alt="pen10">
+            <h3 id="pen10Name">Pen 10</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pen10Price">15</span></p>
+            <button id="pen10Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pen11" class="menu-card p-2">
+            <img id="pen11Img" src="./multiM/pen/pen11.jpg" alt="pen11">
+            <h3 id="pen11Name">Pen 11</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pen11Price">15</span></p>
+            <button id="pen11Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="pen12" class="menu-card p-2">
+            <img id="pen12Img" src="./multiM/pen/pen12.jpg" alt="pen12">
+            <h3 id="pen12Name">Pen 12</h3>
+            <p class="fw-bolder fst-italic">PasiCart</p>
+            <p>₱<span id="pen12Price">15</span></p>
+            <button id="pen12Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        </section>
+
+        <section id="padPaperCat" class="menu-container text-center">
+
+        <div id="padPaper1" class="menu-card p-2">
+            <img id="padPaper1Img" src="./multiM/padPaper/padPaper1.jpg" alt="padPaper1">
+            <h3 id="padPaper1Name">Pad Paper 1</h3>
+            <p>₱<span id="padPaper1Price">30</span></p>
+            <button id="padPaper1Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="padPaper2" class="menu-card p-2">
+            <img id="padPaper2Img" src="./multiM/padPaper/padPaper2.jpg" alt="padPaper2">
+            <h3 id="padPaper2Name">Pad Paper 2</h3>
+            <p>₱<span id="padPaper2Price">35</span></p>
+            <button id="padPaper2Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="padPaper3" class="menu-card p-2">
+            <img id="padPaper3Img" src="./multiM/padPaper/padPaper3.jpg" alt="padPaper3">
+            <h3 id="padPaper3Name">Pad Paper 3</h3>
+            <p>₱<span id="padPaper3Price">33</span></p>
+            <button id="padPaper3Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="padPaper4" class="menu-card p-2">
+            <img id="padPaper4Img" src="./multiM/padPaper/padPaper4.jpg" alt="padPaper4">
+            <h3 id="padPaper4Name">Pad Paper 4</h3>
+            <p>₱<span id="padPaper4Price">28</span></p>
+            <button id="padPaper4Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="padPaper5" class="menu-card p-2">  
+            <img id="padPaper5Img" src="./multiM/padPaper/padPaper5.jpg" alt="padPaper5">
+            <h3 id="padPaper5Name">Pad Paper 5</h3>
+            <p>₱<span id="padPaper5Price">37</span></p>
+            <button id="padPaper5Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="padPaper6" class="menu-card p-2">
+            <img id="padPaper6Img"src="./multiM/padPaper/padPaper6.jpg" alt="padPaper6">
+            <h3 id="padPaper6Name">Pad Paper 6</h3>
+            <p>₱<span id="padPaper6Price">40</span></p>
+            <button id="padPaper6Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+    </section>
+
+    <section id="notebookCat" class="menu-container text-center">
+
+        <div id="notebook1" class="menu-card p-2">
+            <img id="notebook1Img" src="./multiM/notebook/notebook1.jpg" alt="notebook1">
+            <h3 id="notebook1Name">Notebook 1</h3>
+            <p>₱<span id="notebook1Price">20</span></p>
+            <button id="notebook1Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="notebook2" class="menu-card p-2">
+            <img id="notebook2Img" src="./multiM/notebook/notebook2.jpg" alt="notebook2">
+            <h3 id="notebook2Name">Notebook 2</h3>
+            <p>₱<span id="notebook2Price">23</span></p>
+            <button id="notebook2Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="notebook3" class="menu-card p-2">
+            <img id="notebook3Img" src="./multiM/notebook/notebook3.jpg" alt="notebook3">
+            <h3 id="notebook3Name">Notebook 3</h3>
+            <p>₱<span id="notebook3Price">25</span></p>
+            <button id="notebook3Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="notebook4" class="menu-card p-2">
+            <img id="notebook4Img" src="./multiM/notebook/notebook4.jpg" alt="notebook4">
+            <h3 id="notebook4Name">Notebook 4</h3>
+            <p>₱<span id="notebook4Price">27</span></p>
+            <button id="notebook4Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="notebook5" class="menu-card p-2">
+            <img id="notebook5Img" src="./multiM/notebook/notebook5.jpg" alt="notebook5">
+            <h3 id="notebook5Name">Notebook 5</h3>
+            <p>₱<span id="notebook5Price">18</span></p>
+            <button id="notebook5Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+        <div id="notebook6" class="menu-card p-2">
+            <img id="notebook6Img" src="./multiM/notebook/notebook6.jpg" alt="notebook6">
+            <h3 id="notebook6Name">Notebook 6</h3>
+            <p>₱<span id="notebook6Price">30</span></p>
+            <button id="notebook6Add" class="btn btn-success">Add to Cart</button>
+        </div>
+
+    </section>
+
+        <div class="container" style="max-width: 800px">
+            <div class="card shadow border-1 rounded">
+                <div class="card-header bg-secondary text-center py-3 mb-0">
+                    <h1 class="h3 mb-0">Items on Cart</h1>
+                </div>
+                <div class="card-body text-center">
+                    <div class="cart-item"></div>
+                        <img id="product1Img" src="./multiM/pencil/pencil1.jpg" class="rounded" alt="pencil1">
+                        <h3 id="product1Name">None</h3>
+                        <p>₱<span id="product1Price">0</span></p>
+                        <button id="product1Remove" class="btn btn-danger">Remove</button>
+                        <hr>
+                        <img id="product2Img" src="./multiM/pencil/pencil2.jpg" class="rounded" alt="pencil2">
+                        <h3 id="product2Name">None</h3>
+                        <p>₱<span id="product2Price">0</span></p>
+                        <button id="product2Remove" class="btn btn-danger">Remove</button>
+                    </div>
+                        
+                </div>
+            </div>
+        </div>
+<!--aboutus-->
+<div id="aboutUs"></div>
+<h1 class="section-title">ABOUT US</h1>
+
+<section class="about-container">
+<div class="about-box">
+<h2>Our Story</h2>
+<hr>
+<p>
+From a simple beginning to a growing and isnpiring journey, our story started with a vision to
+create something meaningful and valuable for the community. Using our website, buying school 
+supplies become easier and accessible. What started as a small business became a symbol of commitment and
+excellence. Throughout the years, we continue to develop, improve, and create experiences
+that leave a lasting impact. With strong values and a dedication to quality,
+we remain committed to reaching greater opportunities and building a brighter future.
+</p>
+</div>
+<div class="about-box">
+<h2>Growth & Journey</h2>
+<hr>
+<p>
+As we continue to grow, we remain focused on innovation
+and serving our community. Every milestone represents our dedication,
+hard work, and the people who continue to be part of our journey.
+Our story continues as we move forward, creating more meaningful achievements along the way.
+</p>
+</div>
+<div class="about-box">
+<h2>Mission & Vision</h2>
+<hr>
+<h3>Mission</h3>
+<p>
+Our mission is to provide high quality products, make shopping online easier, and 
+deliver the products fast and at good condition. We aim to connect the sellers to buyers
+for easier transactions.
+</p>
+
+
+<h3>Vision</h3>
+<p>To become the digital storefront where every students discovers exactly what
+they need to elevate their school lives.
+</p>
+</div>
+
+
+<div class="about-box">
+<h2>Values</h2>
+<hr>
+<h3>Commitment</h3>
+<p>
+We remain committed to providing meaningful experiences, continuous
+improvement, and positive contributions to our community. Through teamwork,
+dedication, and strong values, we continue to build a future filled with
+growth and success.</p>
+<h3>Integrity</h3>
+<p>
+We value feedback and different perspectives. We recognize our mistakes,
+learn from our experiences, and continuously improve ourselves.</p>
+</div>
+</section>
+<!--details-->
+<div id="details">
+<h2 align="left">Service</h2>
+<pre align="left">
+Returns & Exchange  Company                                  
+Privacy Policy       FAQs
+Terms & Conditions   Return Order
+Personal Shopper     Contact Us
+</pre>
+<h4>© 2026 CampusCart Powered by DESIG n ATIONZ</h4>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  //step 1 store url inside images
+        const galleryImages = [
+            "ballpens.jpg",
+            "sales.jpg",
+            "schoolbags.jpg"
+        ]
+
+        //step 2create a variable to ttrack teh current index position
+        let currentIndex = 0;
+
+        //step 3 select DOM elements
+        const carouselImage = document.querySelector('#carouselImage');
+        const currentIndexDisplay = document.querySelector('#currentIndexDisplay');
+        const totalImagesDisplay = document.querySelector('#totalImagesDisplay');
+
+        // display the total number of images
+        
+
+        //step 4 helper function to help the use interface (ui)
+        const updateCarousel = () => {
+            //change the image source path
+            carouselImage.src = galleryImages[currentIndex];
+
+            // update the human readable text display (index 0 = image 1)
+            
+        };
+     //step 5: centralized navigation handler function 
+     const navigate = (direction) => {
+        if (direction === 'next') {
+            //check boundary before moving around
+            if (currentIndex < galleryImages.length - 1) {
+                currentIndex++;
+            } else {
+                currentIndex = 0; // loop to the start
+            }
+        } else if (direction === 'prev') {
+            //check boudnary before moving backward
+            if (currentIndex > 0) {
+                currentIndex--;
+            } else {
+                currentIndex = galleryImages.length - 1 // loop to end
+            }
+        }
+        //render changes on screen
+        updateCarousel();
+     }
+</script>
+</body>
+</html>
