@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+</head>
+<body>
+
+    <div class="product">
+        <img src="apple.jpg" alt="Apple">
+        <button class="buy-btn" data-id="0">Buy Apple</button>
+    </div>
+    <div class="product">
+        <img src="banana.jpg" alt="Banana">
+        <button class="buy-btn" data-id="1">Buy Banana</button>
+    </div>
+    <div class="product">
+        <img src="orange.jpg" alt="Orange">
+        <button class="buy-btn" data-id="2">Buy Orange</button>
+    </div>
+    <div class="product">
+        <img src="juice.jpg" alt="Juice">
+        <button class="buy-btn" data-id="3">Juice</button>
+    </div>
+
+
+    <h3>Cart</h3>
+    <ul id="cart-list"></ul>
+    
+    <!-- This button now clears everything safely -->
+    <button id="clear-btn">Clear Cart</button>
+
+    <p>Total: $<span id="total-price">0</span></p>
+
+    <script>
+        const products = [
+            { id: 0, name: "Apple", price: 2 },
+            { id: 1, name: "Banana", price: 1 },
+            { id: 2, name: "Orange", price: 1 },
+            { id: 3, name: "Orange", price: 4 }
+        ];
+
+        let cart = [];
+        let total = 0;
+
+        const buyButtons = document.querySelectorAll('.buy-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const cartList = document.getElementById('cart-list');
+        const totalPriceEl = document.getElementById('total-price');
+
+        // Handle adding items to the cart
+        buyButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const index = button.getAttribute('data-id');
+                const item = products[index];
+                
+                cart.push(item);
+                total += item.price;
+                updateCartDisplay();
+            });
+        });
+
+        // Updates the DOM elements
+        function updateCartDisplay() {
+            cartList.innerHTML = '';
+            
+            cart.forEach((cartItem, index) => {
+                const li = document.createElement('li');
+                li.textContent = `${cartItem.name} - $${cartItem.price} `;
+                
+                // Optional: Create an individual remove button per item in the list
+                const singleRemoveBtn = document.createElement('button');
+                singleRemoveBtn.textContent = 'x';
+                singleRemoveBtn.style.marginLeft = '10px';
+                singleRemoveBtn.addEventListener('click', () => removeSingleItem(index));
+                
+                li.appendChild(singleRemoveBtn);
+                cartList.appendChild(li);
+            });
+            
+            totalPriceEl.textContent = total;
+        }
+
+        // Handles removing a single item via its position index in the cart array
+        function removeSingleItem(index) {
+            total -= cart[index].price;
+            cart.splice(index, 1); // Removes exactly 1 item at the specified index
+            updateCartDisplay();
+        }
+
+        // Handles wiping out everything
+        function clearEntireCart() {
+            cart = [];
+            total = 0;
+            updateCartDisplay();
+        }
+
+        clearBtn.addEventListener("click", clearEntireCart);
+    </script>
+</body>
+</html>
